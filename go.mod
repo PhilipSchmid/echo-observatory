@@ -3,7 +3,7 @@ module github.com/PhilipSchmid/echo-observatory/v2
 go 1.26.9
 
 require (
-	github.com/coder/websocket v1.8.15
+	github.com/coder/websocket v1.8.16
 	github.com/pires/go-proxyproto v0.16.0
 	github.com/prometheus-community/pro-bing v0.9.1
 	github.com/prometheus/client_model v0.6.3
