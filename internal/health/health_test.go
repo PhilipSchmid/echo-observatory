@@ -118,7 +118,15 @@ func TestCheckerReadinessTracksHTTPProbe(t *testing.T) {
 	})
 
 	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
+	defer func() {
+		cancel()
+		// A canceled request can still log a probe failure before run marks the checker stopped.
+		assert.Eventually(t, func() bool {
+			checker.mu.RLock()
+			defer checker.mu.RUnlock()
+			return !checker.ready
+		}, time.Second, time.Millisecond, "the probe loop must stop before the next test captures logs")
+	}()
 	checker.Start(ctx)
 
 	require.Eventually(t, func() bool { return readyStatus(checker) == http.StatusServiceUnavailable }, time.Second, 10*time.Millisecond)
